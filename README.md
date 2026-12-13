@@ -9,10 +9,11 @@
 | Name             | GitHub Handle | Contribution                                                             |
 |------------------|---------------|--------------------------------------------------------------------------|
 | Linh Tran   | @linh567 | Model selection(SVM Ensemble), model training, and optimization            |
-| Jordan Ramirez   | @jramirez     | Data collection, exploratory data analysis (EDA), dataset documentation  |
-| Amina Hassan     | @aminahassan  | Data preprocessing, feature engineering, data validation                 |
-| Priya Mehta      | @pmehta       | Model selection, hyperparameter tuning, model training and optimization  |
-| Chris Park       | @chrispark    | Model evaluation, performance analysis, results interpretation           |
+| Shipra Kalve   | @shipra-kalve     | Created code book, class imbalance analysis, model error visualizations  |
+| Sophia Ye     | @  |                  |
+| Crystal Low      | @       |   |
+| Areeba Ali       | @    |          |
+| Angel Rivera       | @    |        |
 
 ---
 
