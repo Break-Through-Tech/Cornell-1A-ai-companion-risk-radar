@@ -63,24 +63,43 @@
 
 **Describe:**
 
-- How this project is connected to the Break Through Tech AI Program
-- Your AI Studio host company and the project objective and scope
-- The real-world significance of the problem and the potential impact of your work
+- Program: This project was completed as part of the Break Through Tech AI Program's AI Studio, where teams of fellows work on a machine learning challenge project pitched by a partner.
+- Partner: The project was pitched by a challenge advisor at Cornell University's Jeb E. Brooks School of Public Policy.
+- Objective: Build an interpretable NLP classifier that reads reviews of AI mental health chatbot apps and flags four user-reported risk themes: dependence, attachment, isolation/displacement and crisis-response frustration.
+- Scope: The model identifies patterns in public reviews. It does not diagnose users, evaluate clinical effectiveness, or show that an app caused harm.
+- Why it matters: More people are turning to AI companions for emotional support, but there is little regulation or assessment of their safety.
+- Impact: Star ratings miss these risks, since dependence, attachment and isolation reviews averaged nearly 5 stars. Our model helps safety teams find risk signals in the review text, narrow thousands of reviews down to the ones worth reading, and track risks over time.
 
 ---
 
 ## 📊 **Data Exploration**
 
 **You might consider describing the following (as applicable):**
+Dataset:
+- Source: MHARD (Mental Health App Reviews Dataset) from Sensify Lab: a CSV of 200,972 Google Play reviews from 73 mental health apps, dated March 2011 to July 2023.
+- Fields used: app name, star rating, date, review text and likes.
+- No labels: the dataset has no risk-theme labels, so we created our own.
 
-* The dataset(s) used: origin, format, size, type of data
-* Data exploration and preprocessing approaches
-* Insights from your Exploratory Data Analysis (EDA)
-* Challenges and assumptions when working with the dataset(s)
+Exploration and preprocessing:
+- Data quality: there were no duplicate rows. We dropped the 21 reviews with missing text, plus the developer-response columns (74% empty) and the existing model prediction columns.
+- Raw text: we used the original review text instead of the pre-cleaned version, because cleaning removed words that carry risk signals, like "always," "friend" and "instead of."
+- Filtering to chatbot apps: we kept only the 8 apps with an AI chatbot (Wysa, Woebot, Youper, 7 Cups, Amaha, Healthily, Happify and Voidpet), and only reviews written after each chatbot launched. This left 23,610 reviews.
 
-**Potential visualizations to include:**
+Labeling:
+- Codebook: we wrote a codebook with inclusion and exclusion rules for each theme. One review could have several themes, and "Other" was used only when no risk applied.
+- Process: we labeled a pilot sample, then 300 reviews, then 300 more chosen to target the rarer themes.
+- Audit: we checked all 600 reviews against the codebook, which changed the labels on 54 of them.
 
-* Plots, charts, heatmaps, feature visualizations, sample dataset images
+Key insights:
+- Imbalanced classes: 71% of labeled reviews have no risk theme. Each risk theme appears in only 6–9% of reviews, so our models use balanced class weights.
+- Star ratings hide most risks: dependence, attachment and isolation reviews averaged 4.9–5.0 stars. Only crisis-response frustration reviews had low ratings (1.7 on average).
+- Clear vs. vague language: attachment and crisis frustration use distinctive words ("friend," "he," "useless," "not help"). Dependence language is generic ("always," "calm"), which makes it the hardest theme to detect.
+
+Challenges and assumptions:
+- Small labeled set: with only 600 reviews, results shift a lot depending on which reviews land in the test set.
+- Subjective labels: some themes are ambiguous, so we relied on the codebook and the audit to keep labels consistent.
+- Approximate dates: some chatbot launch dates are estimates based on public announcements.
+- Who writes reviews: reviews come only from users who chose to post them, so they don't represent all users.
 
 ---
 
