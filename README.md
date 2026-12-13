@@ -75,6 +75,7 @@
 ## 📊 **Data Exploration**
 
 **You might consider describing the following (as applicable):**
+
 Dataset:
 - Source: MHARD (Mental Health App Reviews Dataset) from Sensify Lab: a CSV of 200,972 Google Play reviews from 73 mental health apps, dated March 2011 to July 2023.
 - Fields used: app name, star rating, date, review text and likes.
