@@ -119,7 +119,7 @@ Challenges and assumptions:
   - **Multinomial Naive Bayes:** Lightweight model suited for small datasets (~600 reviews) with log-ratio trigger words
 
     - Naive Bayes Variants: Compared MultinomialNB, ComplementNB, and BernoulliNB.
-    - Feature Engineering**:** Tested TF-IDF word n-grams (1–3) and character n-grams (2–5).
+    - Feature Engineering: Tested TF-IDF word n-grams (1–3) and character n-grams (2–5).
     - Label-Specific Models: Trained five independent BernoulliNB classifiers, selecting features for each theme.
     - Threshold Tuning: Used stratified 5-fold cross-validation and out-of-fold predictions to optimize thresholds for each theme.
 - **Features:** Compared sparse **TF-IDF** against dense **sentence embeddings** to balance interpretability, meaning, and scalability
