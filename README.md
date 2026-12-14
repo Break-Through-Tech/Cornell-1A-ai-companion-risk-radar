@@ -1,4 +1,4 @@
-# AI Companion Risk Radar 
+# AI Companion Risk Radar
 
 ---
 
@@ -6,14 +6,14 @@
 
 **Example:**
 
-| Name             | GitHub Handle | Contribution                                                             |
-|------------------|---------------|--------------------------------------------------------------------------|
-| Linh Tran   | @linh567 | Model selection(SVM Ensemble), model training, and optimization            |
-| Shipra Kalve   | @shipra-kalve     | Created code book, class imbalance analysis, model error visualizations  |
-| Sophia Ye     | @  |                  |
-| Crystal Low      | @       |   |
-| Areeba Ali       | @    |          |
-| Angel Rivera       | @    |        |
+| Name         | GitHub Handle | Contribution                                                            |
+| ------------ | ------------- | ----------------------------------------------------------------------- |
+| Linh Tran    | @linh567      | Model selection(SVM Ensemble), model training, and optimization         |
+| Shipra Kalve | @shipra-kalve | Created code book, class imbalance analysis, model error visualizations |
+| Sophia Ye    | @             |                                                                         |
+| Crystal Low  | @             |                                                                         |
+| Areeba Ali   | @areebaa-ali  | Model selection(Naive Bayes), model trianing, and optimization          |
+| Angel Rivera | @             |                                                                         |
 
 ---
 
@@ -31,30 +31,32 @@
 ## 👩🏽‍💻 **Setup and Installation**
 
 1. **Clone the repository:**
+
    ```bash
    git clone https://github.com/Break-Through-Tech/Cornell-1A-ai-companion-risk-radar.git
    cd Cornell-1A-ai-companion-risk-radar
    ```
-
 2. **Set up and activate a virtual environment:**
+
    ```bash
    python -m venv venv
    source venv/bin/activate  # On Windows: venv\Scripts\activate
    ```
-
 3. **Install dependencies:**
+
    ```bash
    pip install -r requirements.txt
    ```
-   Key packages include `pandas`, `numpy`, `scikit-learn`, `sentence-transformers`, `matplotlib`, `seaborn`, and `jupyter`.
 
+   Key packages include `pandas`, `numpy`, `scikit-learn`, `sentence-transformers`, `matplotlib`, `seaborn`, and `jupyter`.
 4. **Use the project datasets:**
    The repository includes the raw MHARD dataset at `data/MHARD_dataset.csv` and the 600-review labeled dataset at `data/annotated_training_test_set_600_samples.csv`.
-
 5. **Run the notebooks:**
+
    ```bash
    jupyter notebook
    ```
+
    Use `notebooks/EDA_Data.ipynb` for data exploration. To train the SVM blend, open `notebooks/svm_review_classifier.ipynb` and run sections 1–3; the notebook tunes and trains the model on the 600 labeled reviews. Run sections 1, 2, and 4 to load the saved model and label new reviews.
 
 ---
@@ -77,26 +79,31 @@
 **You might consider describing the following (as applicable):**
 
 Dataset:
+
 - Source: MHARD (Mental Health App Reviews Dataset) from Sensify Lab: a CSV of 200,972 Google Play reviews from 73 mental health apps, dated March 2011 to July 2023.
 - Fields used: app name, star rating, date, review text and likes.
 - No labels: the dataset has no risk-theme labels, so we created our own.
 
 Exploration and preprocessing:
+
 - Data quality: there were no duplicate rows. We dropped the 21 reviews with missing text, plus the developer-response columns (74% empty) and the existing model prediction columns.
 - Raw text: we used the original review text instead of the pre-cleaned version, because cleaning removed words that carry risk signals, like "always," "friend" and "instead of."
 - Filtering to chatbot apps: we kept only the 8 apps with an AI chatbot (Wysa, Woebot, Youper, 7 Cups, Amaha, Healthily, Happify and Voidpet), and only reviews written after each chatbot launched. This left 23,610 reviews.
 
 Labeling:
+
 - Codebook: we wrote a codebook with inclusion and exclusion rules for each theme. One review could have several themes, and "Other" was used only when no risk applied.
 - Process: we labeled a pilot sample, then 300 reviews, then 300 more chosen to target the rarer themes.
 - Audit: we checked all 600 reviews against the codebook, which changed the labels on 54 of them.
 
 Key insights:
+
 - Imbalanced classes: 71% of labeled reviews have no risk theme. Each risk theme appears in only 6–9% of reviews, so our models use balanced class weights.
 - Star ratings hide most risks: dependence, attachment and isolation reviews averaged 4.9–5.0 stars. Only crisis-response frustration reviews had low ratings (1.7 on average).
 - Clear vs. vague language: attachment and crisis frustration use distinctive words ("friend," "he," "useless," "not help"). Dependence language is generic ("always," "calm"), which makes it the hardest theme to detect.
 
 Challenges and assumptions:
+
 - Small labeled set: with only 600 reviews, results shift a lot depending on which reviews land in the test set.
 - Subjective labels: some themes are ambiguous, so we relied on the codebook and the audit to keep labels consistent.
 - Approximate dates: some chatbot launch dates are estimates based on public announcements.
@@ -110,6 +117,11 @@ Challenges and assumptions:
   - **Logistic Regression (Baseline):** Maps TF-IDF weights to 0–1 probabilities for interpretability
   - **SVM Blend:** Ensembles a **TF-IDF SVM** (exact keywords) with a **Sentence-Embedding SVM** (semantic context)
   - **Multinomial Naive Bayes:** Lightweight model suited for small datasets (~600 reviews) with log-ratio trigger words
+
+    - Naive Bayes Variants: Compared MultinomialNB, ComplementNB, and BernoulliNB.
+    - Feature Engineering**:** Tested TF-IDF word n-grams (1–3) and character n-grams (2–5).
+    - Label-Specific Models: Trained five independent BernoulliNB classifiers, selecting features for each theme.
+    - Threshold Tuning: Used stratified 5-fold cross-validation and out-of-fold predictions to optimize thresholds for each theme.
 - **Features:** Compared sparse **TF-IDF** against dense **sentence embeddings** to balance interpretability, meaning, and scalability
 - **Training & Evaluation:** 70/30 split (**419 train / 181 test**, yielding **724** binary theme predictions across 4 themes), evaluated via **Macro-F1**, **Precision**, **Recall**, and **Confusion Matrices**[cite: 37, 43, 47]
 
@@ -118,8 +130,14 @@ Challenges and assumptions:
 ## 📈 **Results & Key Findings**
 
 - **Performance Metrics (181 Unseen Test Reviews):**
+
   - **SVM Ensemble (Best Overall):** **0.484 Macro-F1** | **54.7% Risk Recall** | **40.3% Risk Precision** (29 TP, 24 FN, 43 FP, 628 TN)
+  - **Naive Bayes:** **0.422 Macro-F1** | **45.3% Risk Recall** | **43.6% Risk Precision** (24 TP, 29 FN, 31 FP, 640 TN)
+
+    - Theme-Level Performance: Best on Crisis-Response Frustration (0.71 F1); weakest on Dependence (0.17 F1), risk themes with more distinct language trained better
+    - Model Behavior: More conservative than the SVM ensemble, producing fewer false positives (31 vs. 43) but missing more risk cases (29 vs. 24).
 - **Model Behavior & Theme Breakdown:**
+
   - Combining TF-IDF and sentence embeddings outperformed our Logistic Regression baseline (0.472 Macro-F1, 45.3% recall), pushing *Attachment* detection to **~0.70 F1** by capturing varied relational phrasings
   - *Dependence* remained the weakest theme (~0.20 F1) due to generic vocabulary (*"down," "always," "calm"*) overlapping with normal app usage
 - **Deployment Takeaway:** With **40.3% precision**, the ensemble works best as a **human-in-the-loop screening tool** to surface high-priority reviews for Trust & Safety moderators rather than making automated decisions[cite: 38, 44, 47]
