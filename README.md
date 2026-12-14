@@ -13,7 +13,7 @@
 | Sophia Ye     | @  |                  |
 | Crystal Low      | @       |   |
 | Areeba Ali       | @    |          |
-| Angel Rivera       | @    |        |
+| Angel Rivera       | @ kurippu  | Performed initial EDA, sorted through dataset to only use data from relevant AI apps|
 
 ---
 
