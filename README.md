@@ -117,7 +117,6 @@ Challenges and assumptions:
   - **Logistic Regression (Baseline):** Maps TF-IDF weights to 0–1 probabilities for interpretability
   - **SVM Blend:** Ensembles a **TF-IDF SVM** (exact keywords) with a **Sentence-Embedding SVM** (semantic context)
   - **Multinomial Naive Bayes:** Lightweight model suited for small datasets (~600 reviews) with log-ratio trigger words
-
     - Naive Bayes Variants: Compared MultinomialNB, ComplementNB, and BernoulliNB.
     - Feature Engineering: Tested TF-IDF word n-grams (1–3) and character n-grams (2–5).
     - Label-Specific Models: Trained five independent BernoulliNB classifiers, selecting features for each theme.
@@ -133,7 +132,6 @@ Challenges and assumptions:
 
   - **SVM Ensemble (Best Overall):** **0.484 Macro-F1** | **54.7% Risk Recall** | **40.3% Risk Precision** (29 TP, 24 FN, 43 FP, 628 TN)
   - **Naive Bayes:** **0.422 Macro-F1** | **45.3% Risk Recall** | **43.6% Risk Precision** (24 TP, 29 FN, 31 FP, 640 TN)
-
     - Theme-Level Performance: Best on Crisis-Response Frustration (0.71 F1); weakest on Dependence (0.17 F1), risk themes with more distinct language trained better
     - Model Behavior: More conservative than the SVM ensemble, producing fewer false positives (31 vs. 43) but missing more risk cases (29 vs. 24).
 - **Model Behavior & Theme Breakdown:**
